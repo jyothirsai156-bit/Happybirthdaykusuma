@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dr. Kusuma</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    background:#000;
+    color:white;
+}
+
+/* Background */
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-2;
+    background:radial-gradient(circle at center,#111,#000);
+}
+
+.sparkle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:pink;
+    border-radius:50%;
+    box-shadow:0 0 10px pink,
+               0 0 20px pink,
+               0 0 40px hotpink;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+    }
+    30%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* Envelope Section */
+.envelope-screen{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    position:absolute;
+    top:0;
+    left:0;
+    transition:1s;
+}
+
+.envelope{
+    position:relative;
+    width:320px;
+    height:220px;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        transform:scale(1);
+        filter:drop-shadow(0 0 10px pink);
+    }
+    to{
+        transform:scale(1.03);
+        filter:drop-shadow(0 0 25px hotpink);
+    }
+}
+
+.base{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff5fa2;
+    border-radius:10px;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    clip-path:polygon(0 0,50% 55%,100% 0);
+    background:#ff89be;
+    transform-origin:top;
+    transition:1s;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.tap-text{
+    margin-top:30px;
+    font-size:22px;
+    color:pink;
+    letter-spacing:2px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0.3;
+    }
+}
+
+/* Cards */
+.slider{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    overflow:hidden;
+    scroll-snap-type:x mandatory;
+    touch-action:pan-y;
+    scroll-behavior:smooth;
+    opacity:0;
+    pointer-events:none;
+    transition:1s;
+}
+
+.slider.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.slider::-webkit-scrollbar{
+    display:none;
+}
+
+.card{
+    min-width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    scroll-snap-align:start;
+    position:relative;
+    padding:20px;
+}
+
+.card-box{
+    width:350px;
+    max-width:90%;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,105,180,0.5);
+    animation:pop 1s ease;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.card img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid pink;
+    margin-bottom:20px;
+}
+
+.message{
+    font-size:24px;
+    font-weight:600;
+    color:#fff;
+    line-height:1.5;
+}
+
+.swipe{
+    position:absolute;
+    bottom:40px;
+    color:pink;
+    font-size:18px;
+    animation:swipeAnim 1.5s infinite;
+}
+
+@keyframes swipeAnim{
+    0%{
+        transform:translateX(0);
+    }
+    50%{
+        transform:translateX(15px);
+    }
+    100%{
+        transform:translateX(0);
+    }
+}
+
+/* Comparison Card */
+.compare-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.compare-container img{
+    width:140px;
+    height:220px;
+}
+
+.vs-text{
+    font-size:28px;
+    color:pink;
+    margin-bottom:20px;
+}
+
+.calc{
+    font-size:24px;
+    color:white;
+    margin-top:20px;
+    min-height:60px;
+}
+
+.final-title{
+    font-size:42px;
+    color:pink;
+    margin-top:20px;
+    text-shadow:0 0 20px hotpink;
+    text-align:center;
+}
+
+@media(max-width:600px){
+    .message{
+        font-size:20px;
+    }
+
+    .card img{
+        height:300px;
+    }
+
+    .compare-container{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="background" id="background"></div>
+
+<!-- Envelope Screen -->
+<div class="envelope-screen" id="envelopeScreen">
+    <div class="envelope" id="envelope">
+        <div class="base"></div>
+        <div class="flap"></div>
+    </div>
+
+    <div class="tap-text">Tap To Open 💌</div>
+</div>
+
+<!-- Slider (Tap To Slide Mode) -->
+<div class="slider" id="slider">
+
+    <!-- Card 1 -->
+    <section class="card">
+        <div class="card-box">
+            <img src="your-photo1.jpg" alt="Doctor Photo">
+            <div class="message">
+                Happy Birthday To The Most Beautiful Doctor I Had Ever Met ❤️
+            </div>
+        </div>
+
+        <div class="swipe">👉 Tap Anywhere To Continue</div>
+    </section>
+
+    <!-- Card 2 -->
+    <section class="card">
+        <div class="card-box">
+            <img src="your-photo2.jpg" alt="Doctor Photo">
+            <div class="message">
+                The Silent Surgeon 🩺✨
+            </div>
+        </div>
+
+        <div class="swipe">👉 Tap Anywhere To Continue</div>
+    </section>
+
+    <!-- Card 3 -->
+    <section class="card">
+        <div class="card-box">
+            <img src="your-photo3.jpg" alt="Doctor Photo">
+            <div class="message">
+                The Coolest Doctor With The Sweetest Voice Ever 💖
+            </div>
+        </div>
+
+        <div class="swipe">👉 Tap Anywhere To Continue</div>
+    </section>
+
+    <!-- Card 4 -->
+    <section class="card">
+        <div class="card-box">
+
+            <div class="vs-text">Heroine Match 🎬</div>
+
+            <div class="compare-container">
+                <img src="your-photo4.jpg" alt="Doctor Photo">
+                <img src="mamitha.jpg" alt="Mamitha Baiju" id="mamithaImg">
+            </div>
+
+            <div class="message">
+                Best Match 😍
+            </div>
+
+            <div class="calc" id="calcText">
+                Who is more beautiful? Calculating...
+            </div>
+
+        </div>
+
+        <div class="swipe">👉 Tap Anywhere To Continue</div>
+    </section>
+
+    <!-- Final Card -->
+    <section class="card">
+        <div class="card-box">
+            <img src="your-photo5.jpg" alt="Doctor Photo">
+            <div class="message">
+                The Best Doctor With The Ms. Cool Chill Vibes That I Have Ever Met 💕
+            </div>
+
+            <div class="final-title">
+                HAPPY BIRTHDAY DR. KUSUMA 🎂
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+// Background sparkles
+const bg = document.getElementById('background');
+
+for(let i=0;i<80;i++){
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+
+    sparkle.style.left = Math.random()*100 + 'vw';
+    sparkle.style.animationDuration = (Math.random()*5+3)+'s';
+    sparkle.style.animationDelay = Math.random()*5+'s';
+
+    bg.appendChild(sparkle);
+}
+
+// Envelope open
+const envelope = document.getElementById('envelope');
+const envelopeScreen = document.getElementById('envelopeScreen');
+const slider = document.getElementById('slider');
+
+envelope.addEventListener('click',()=>{
+
+    envelope.classList.add('open');
+
+    setTimeout(()=>{
+        envelopeScreen.style.opacity='0';
+        envelopeScreen.style.pointerEvents='none';
+
+        slider.classList.add('active');
+    },1200);
+});
+
+// Tap To Slide Cards
+const cards = document.querySelectorAll('.card');
+let currentIndex = 0;
+
+cards.forEach((card,index)=>{
+
+    card.addEventListener('click',()=>{
+
+        if(index < cards.length-1){
+            currentIndex++;
+
+            slider.scrollTo({
+                left: currentIndex * window.innerWidth,
+                behavior:'smooth'
+            });
+        }
+    });
+});
+
+// Beauty Calculation Animation
+const calcText = document.getElementById('calcText');
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            calcText.innerHTML='Who is more beautiful? Calculating...';
+
+            setTimeout(()=>{
+                calcText.innerHTML='1% Mamitha Baiju 😄';
+            },2000);
+
+            setTimeout(()=>{
+                calcText.innerHTML='99% Madam ❤️✨';
+            },4000);
+        }
+    });
+
+},{threshold:0.6});
+
+observer.observe(document.querySelectorAll('.card')[3]);
+</script>
+
+</body>
+</html>
